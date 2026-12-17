@@ -90,6 +90,19 @@ Until step 3, leave `NEXT_PUBLIC_SITE_URL` unset so everything uses the Vercel a
 - **Team roles** are required in `TEAM`. A role that is still `[ROLE]` is never shown on the live site, and the build prints a warning naming who is missing one.
 - **Social links** are in `SOCIALS` in `src/lib/site.ts`. An entry with an empty `url` is not shown.
 
+## How the home page is built
+
+The home page has its own look (aluminium grey, graphite and one orange accent, IBM Plex type) and its own navigation and footer. Every other page keeps the original look.
+
+- **Route groups:** `src/app/(home)/` holds the home page and `src/app/(site)/` holds every other page with the shared header and footer. The addresses do not change.
+- **Styles:** `src/app/(home)/instrument.css`. Every rule starts with `.ins`, so nothing in it can change another page. The waitlist form reuses the site's form classes, re-coloured inside `.ins`.
+- **Drawings:** `src/components/instrument/drawings.ts` holds the 13 drawings as inline SVG, so the animations in the stylesheet can reach them. `Drawing.tsx` draws one by name and `Logo.tsx` draws the braille logo (the name SWAARA written in English braille).
+- **Script:** `src/components/instrument/ScrollEffects.tsx` is the only client code on the page. It fades sections in, draws the line under the nav, and pulls the stand drawing apart as it scrolls.
+- **Speed:** sections below the first screen use `content-visibility: auto`. Anchor links and the first key press switch them to normal rendering, so links land correctly and keyboard focus scrolls to the right place.
+- **Motion:** every animation stops under "reduce motion".
+- **Team and waitlist:** the team cells come from `TEAM` and the waitlist count from the database, the same as before.
+- **Favicon and share image:** `public/favicon-swaara.svg` (the braille dots) and `public/og-home.png`.
+
 ## Things to fill in or decide
 
 - **Logo:** the site uses `public/logo/swaara-logo.png`, a wide version of the team's logo with the name spelled SWAARA (the first artwork supplied read "SWARA"). It appears in the header, hero, footer and share preview image. The favicon and Apple icon (`src/app/icon.png`, `src/app/apple-icon.png`) use only the book-and-eye symbol, because the wording is unreadable at that size.

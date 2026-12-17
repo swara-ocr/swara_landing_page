@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Atkinson_Hyperlegible, Bricolage_Grotesque, Noto_Sans_Sinhala } from 'next/font/google';
 import './globals.css';
-import SiteHeader from '@/components/SiteHeader';
-import SiteFooter from '@/components/SiteFooter';
 import { Analytics } from '@vercel/analytics/next';
 import { SITE } from '@/lib/site';
 
@@ -11,18 +9,24 @@ const body = Atkinson_Hyperlegible({
   weight: ['400', '700'],
   variable: '--font-body',
   display: 'swap',
+  // Loaded when a page uses it, instead of being preloaded on every page.
+  preload: false,
 });
 
 const display = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
+  // Loaded when a page uses it, instead of being preloaded on every page.
+  preload: false,
 });
 
 const sinhala = Noto_Sans_Sinhala({
   subsets: ['sinhala'],
   variable: '--font-sinhala',
   display: 'swap',
+  // Loaded when a page uses it, instead of being preloaded on every page.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -61,12 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <a href="#main" className="skip">
-          Skip to content
-        </a>
-        <SiteHeader />
         {children}
-        <SiteFooter />
         {/* Vercel Web Analytics: page-view counts with no third-party cookies. Switched on in the Vercel dashboard. */}
         <Analytics />
       </body>

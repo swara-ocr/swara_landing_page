@@ -7,7 +7,7 @@ import ThemeToggle from './ThemeToggle';
 
 const LINKS = [
   { href: '/#how', label: 'How it works' },
-  { href: '/#products', label: 'Products' },
+  { href: '/#range', label: 'Products' },
   { href: '/#languages', label: 'Languages' },
   { href: '/roadmap', label: 'Roadmap' },
   { href: '/about', label: 'About' },
